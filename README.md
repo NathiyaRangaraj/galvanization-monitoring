@@ -21,3 +21,8 @@ Each arriving beam/job carries a painted ID number (1-45 on the line). I built t
 ## Lighting robustness — adaptive thresholding
 
 The line has 17 tanks and lighting varied strongly by time and position: harsh sunlight exposure near some tanks in daytime, some tanks too dark at night, others with strong light reflection. Under those conditions beam numbers and jobs could not be detected reliably. We tried several image-processing techniques; adaptive thresholding was the one that worked, normalising each frame locally so detection stayed reliable across day, night and reflection conditions.
+
+## Camera setup
+
+9 cameras covered the 17 tanks, with a maximum of 2 tanks per camera. The main zinc tank had a dedicated single camera, since zinc dipping time is the most quality- and cost-critical step.
+
