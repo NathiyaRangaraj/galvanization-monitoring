@@ -1,2 +1,15 @@
-# galvanization-monitoring
-YOLOv3 computer-vision monitoring of galvanization tank dwell time with operator alerts (design write-up; client code confidential)
+# Galvanization Process Monitoring (Computer Vision)
+
+Production computer-vision system monitoring a galvanization line where steel beams pass through chemical dipping, drying and zinc dipping tanks. Each beam must spend a controlled time in each tank; over-dipping (e.g. 7-8s where 5s is standard) harms coating quality, wastes expensive zinc and delays production.
+
+## What it does
+
+YOLOv3 detection on camera feeds tracks beam arrival, dip-in, dipping duration, dip-out and movement between tanks. A per-tank state machine (arrival -> dip-in -> dipping timer -> dip-out -> departure) measures dwell time and alerts operators when the standard threshold is exceeded.
+
+## Why YOLOv3
+
+Beams and tank zones are large and visually distinct, so YOLOv3 accuracy was sufficient for reliable event timing; speed mattered more for near-real-time alerts across camera views on available hardware. A newer model would have added latency/compute cost for accuracy we did not need.
+
+## Note
+
+Client production code, video and data are confidential and not included; this repo documents the system design and my work on it. Stack: Python, YOLOv3, OpenCV.
