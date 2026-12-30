@@ -26,3 +26,8 @@ The line has 17 tanks and lighting varied strongly by time and position: harsh s
 
 9 cameras covered the 17 tanks, with a maximum of 2 tanks per camera. The main zinc tank had a dedicated single camera, since zinc dipping time is the most quality- and cost-critical step.
 
+
+## Operator alert
+
+When a beam's dwell time in a tank exceeded the standard, a buzzer alerted the operators on the line immediately, so they could act before coating quality or zinc cost was affected.
+
