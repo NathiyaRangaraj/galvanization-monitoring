@@ -31,3 +31,7 @@ The line has 17 tanks and lighting varied strongly by time and position: harsh s
 
 When a beam's dwell time in a tank exceeded the standard, a buzzer alerted the operators on the line immediately, so they could act before coating quality or zinc cost was affected.
 
+
+## Zinc temperature integration and abnormality alerts
+
+The zinc tank temperature threshold and ideal dipping time were defined by the manufacturing team. Vendors periodically uploaded the actual zinc tank temperature to the client server; our system fetched it through an API from that server. If the temperature rose or fell abnormally, the ideal dipping time changed accordingly, and any abnormality triggered alerts to the team by buzzer on the line and by email.
