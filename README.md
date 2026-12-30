@@ -13,3 +13,7 @@ Beams and tank zones are large and visually distinct, so YOLOv3 accuracy was suf
 ## Note
 
 Client production code, video and data are confidential and not included; this repo documents the system design and my work on it. Stack: Python, YOLOv3, OpenCV.
+
+## Beam ID recognition (PaddleOCR) — my work
+
+Each arriving beam/job carries a painted ID number (1-45 on the line). I built the ID recognition with PaddleOCR. Rather than training the model on whole numbers 1-45 — which needs far more training data and would break if the plant adds more beams — I trained digit recognition for 0-9 only. At detection time each digit is separated by its bounding box (for beam 12, '1' and '2' are boxed separately), PaddleOCR reads each digit, and the digits are combined left-to-right into the beam ID. This way any future beam number beyond 45 is recognised with no retraining. This module was designed and built by me.
