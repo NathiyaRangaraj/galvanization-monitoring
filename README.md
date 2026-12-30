@@ -17,3 +17,7 @@ Client production code, video and data are confidential and not included; this r
 ## Beam ID recognition (PaddleOCR) — my work
 
 Each arriving beam/job carries a painted ID number (1-45 on the line). I built the ID recognition with PaddleOCR. Rather than training the model on whole numbers 1-45 — which needs far more training data and would break if the plant adds more beams — I trained digit recognition for 0-9 only. At detection time each digit is separated by its bounding box (for beam 12, '1' and '2' are boxed separately), PaddleOCR reads each digit, and the digits are combined left-to-right into the beam ID. This way any future beam number beyond 45 is recognised with no retraining. This module was designed and built by me.
+
+## Lighting robustness — adaptive thresholding
+
+The line has 17 tanks and lighting varied strongly by time and position: harsh sunlight exposure near some tanks in daytime, some tanks too dark at night, others with strong light reflection. Under those conditions beam numbers and jobs could not be detected reliably. We tried several image-processing techniques; adaptive thresholding was the one that worked, normalising each frame locally so detection stayed reliable across day, night and reflection conditions.
