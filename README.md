@@ -35,3 +35,7 @@ When a beam's dwell time in a tank exceeded the standard, a buzzer alerted the o
 ## Zinc temperature integration and abnormality alerts
 
 The zinc tank temperature threshold and ideal dipping time were defined by the manufacturing team. Vendors periodically uploaded the actual zinc tank temperature to the client server; our system fetched it through an API from that server. If the temperature rose or fell abnormally, the ideal dipping time changed accordingly, and any abnormality triggered alerts to the team by buzzer on the line and by email.
+
+## Team and outcome
+
+Built by a team of six, including one intern; the PaddleOCR beam-ID module was designed and built by me. The system reduced downtime, improved working efficiency and production, and reduced unwanted zinc wastage from over-dipping. Results were reported to the manufacturing company.
